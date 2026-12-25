@@ -435,7 +435,7 @@ class BoardState :
 
         #King check logic
         for i in range(8):
-            if(self.board[index+step_moves[i]]=='k'):
+            if(self.board[index+step_moves[i]]=='K'):
                 return True
 
         #Knight check logic
@@ -513,7 +513,7 @@ class BoardState :
                 legal_moves.append(castled_move)
 
         #Check for White King's King Side Castle
-        if(piece=='K' and self.r2move==False and self.white_king_move == False and self.board[98]=='R' and
+        if(piece=='K' and self.R2move==False and self.white_king_move == False and self.board[98]=='R' and
            self.board[96]=='-' and self.board[97]=='-' and self.white_king_in_check()==False):
             self.board[95]='-'
             self.board[96]='K'

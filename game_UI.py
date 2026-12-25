@@ -496,14 +496,15 @@ while running :
                     continue
                     
             Board.board[initial_index] = dragged_piece
-            if(Board.board[final_index]!='x'):
-                attempted_move = Move(initial_index,final_index,Board.board)  
+            #Only drops on the 64 squares count, not on the thin strip at the edge or outside the window
+            if(0 <= grid_x <= 7 and 0 <= grid_y <= 7):
+                attempted_move = Move(initial_index,final_index,Board.board)
 
-            if(attempted_move in current_legal_moves):
-                list_idx = current_legal_moves.index(attempted_move)
-                engine_move = current_legal_moves[list_idx]
-                move_performer(engine_move)
-                                
+                if(attempted_move in current_legal_moves):
+                    list_idx = current_legal_moves.index(attempted_move)
+                    engine_move = current_legal_moves[list_idx]
+                    move_performer(engine_move)
+
             dragging = False
 
     for x in range (8):

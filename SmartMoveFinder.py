@@ -148,6 +148,11 @@ def MinMax_recursive (board,depth,whiteToMove,alpha,beta):
     validMoves = generate_legal_moves(board)
     random.shuffle(validMoves)
 
+    #If every move leads to checkmate, no score beats the starting value below and no
+    #move gets picked. So start with the first legal move, or the AI would never play.
+    if validMoves :
+        bestPlayerMove = validMoves[0]
+
     #White to Move
     if whiteToMove :
         maxScore = -1e8
