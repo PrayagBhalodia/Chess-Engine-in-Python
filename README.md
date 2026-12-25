@@ -32,43 +32,62 @@ When a pawn reaches the back rank, a promotion overlay appears in the center of 
 
 ## Requirements
 
-- Python 3.x
-- Pygame
-- NumPy
+- Windows, macOS or Linux
+- Python 3.9 or newer
+- [pygame-ce](https://pyga.me) (a drop-in version of Pygame that also supports the newest Python) and NumPy
 
-Install dependencies with:
+You don't have to install the two packages yourself. The setup script below does it.
+
+## Setup (one time only)
+
+**1. Install what your system needs:**
+
+| System | Install first |
+|---|---|
+| Windows | [Python](https://www.python.org/downloads/) and [Git for Windows](https://git-scm.com/downloads/win), which includes **Git Bash** |
+| macOS | [Python](https://www.python.org/downloads/), and Git by running `xcode-select --install` |
+| Ubuntu | Git, by running `sudo apt install git` |
+| Arch | Git, by running `sudo pacman -S git` |
+
+**2. Download the game and run the setup script** in a terminal (on Windows, in **Git Bash**):
 
 ```bash
-pip install pygame numpy
+git clone https://github.com/PrayagBhalodia/Chess-Engine-in-Python.git
+cd Chess-Engine-in-Python
+bash setup.sh
+```
+
+The script creates a virtual environment in `.venv` and installs the packages into it. On Ubuntu and Arch it also installs any missing part of Python, so it may ask for your password. You can run it again at any time, for example if the game stops starting after a Python update.
+
+## Running the Game
+
+```bash
+bash run_game.sh
+```
+
+On Windows, run this in Git Bash too.
+
+### Windows without Git Bash
+
+Download the project as a ZIP from GitHub and extract it. Then open PowerShell or Command Prompt in that folder and run these commands. The first two are only needed once.
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python game_UI.py
 ```
 
 ## Project Structure
 
 ```
+├── setup.sh              # One-time setup: creates .venv and installs the packages
+├── run_game.sh           # Starts the game
+├── requirements.txt      # Packages the game needs
 ├── game_UI.py            # Pygame window, event loop, rendering, animation
 ├── board.py              # Board state, move generation, check/castle logic, make/unmake for AI
 ├── move.py               # Move representation
 ├── SmartMoveFinder.py    # AI move selection (minimax with alpha-beta pruning)
 └── Chess_images/         # SVG piece assets (king, queen, rook, bishop, knight, pawn — black & white)
-```
-
-## Running the Game
-
-Run the following command from the same directory as `game_UI.py`:
-
-```bash
-python game_UI.py
-```
-
-Make sure the `Chess_images/` folder is in the same directory as the scripts.
-
-If dependencies aren't found or the game doesn't launch, set up a virtual environment first:
-
-```bash
-python -m venv my_env
-source my_env/bin/activate  # On Windows: my_env\Scripts\activate
-pip install pygame numpy
-python game_UI.py
 ```
 
 ## Implementation Notes

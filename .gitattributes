@@ -1,0 +1,2 @@
+# Windows line endings can break bash scripts, so Git must never convert these files.
+*.sh text eol=lf
